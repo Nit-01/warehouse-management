@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Add Product — Warehouse</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Warehouse</a>
+    <div class="ms-auto">
+      <a class="btn btn-light" href="view-stock.html">View Stock</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  <div class="card mx-auto" style="max-width:720px">
+    <div class="card-body">
+      <h4 class="card-title mb-3">Add New Product</h4>
+
+      <div id="alert-placeholder"></div>
+
+      <form id="productForm" class="row g-3">
+        <div class="col-md-8">
+          <label class="form-label">Name</label>
+          <input id="name" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">MINIMUM UNITS</label>
+          <input id="reorder" class="form-control" type="number" value="10" min="0" required>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Category</label>
+          <input id="category" class="form-control">
+        </div>
+        <div class="col-12 text-end">
+          <button class="btn btn-primary" type="submit">Save product</button>
+          <a class="btn btn-outline-secondary" href="index.html">Back</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const form = document.getElementById('productForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const payload = {
+      name: document.getElementById('name').value.trim(),
+      category: document.getElementById('category').value.trim(),
+      reorderLevel: Number(document.getElementById('reorder').value)
+    };
+    try {
+      const res = await fetch('/api/products', {
+        method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('Failed');
+      const data = await res.json();
+      showAlert('Product added: ' + data.name, 'success');
+      form.reset();
+    } catch (err) {
+      showAlert('Error adding product', 'danger');
+    }
+  });
+
+  function showAlert(msg, type='info') {
+    const el = document.getElementById('alert-placeholder');
+    el.innerHTML = `<div class="alert alert-${type} alert-dismissible fade show" role="alert">
+      ${msg}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>`;
+  }
+</script>
+</body>
+</html>

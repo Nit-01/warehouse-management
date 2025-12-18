@@ -1,0 +1,6 @@
+body { font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+h1,h2,h3,h4 { font-weight: 600; }
+.card { border-radius: 8px; }
+.table td, .table th { vertical-align: middle; }
+.table-danger td { background: #fff5f5; }
+.table-warning td { background: #fff8e1; }
